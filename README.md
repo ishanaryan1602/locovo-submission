@@ -1,36 +1,27 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Locovo — Early Access Landing Page
+
+A single-page marketing site for Locovo, an at-home wellness marketplace. Built with Next.js (App Router), React, TypeScript, and Tailwind CSS v4.
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Other scripts: `npm run build` (production build), `npm start` (serve the build), `npm run lint`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## How it's put together
 
-## Learn More
+- **`app/page.tsx`** composes the whole page by stacking section components in order (hero → services → how it works → why Locovo → safety → launch cities → wellness professionals → FAQ → coming soon → footer).
+- **`components/custom/`** — one folder per section/UI piece, each exporting from `index.tsx`. Shared, repeated bits (section eyebrow/heading/subtext, CTA buttons, cards) are factored into their own components and reused across sections.
+- **`components/constants.ts`** — all copy and per-section data (services, FAQ items, cities, etc.) lives here as typed arrays, kept separate from markup.
+- **`components/ui/`** — shadcn-generated primitives (not all currently used; kept for future UI work).
+- **Navbar** (`components/custom/navbar`) is a client component: nav links scroll page section-by-section (`IntersectionObserver`) and highlight the active link in the brand green; it also collapses into a hamburger menu below the `lg` breakpoint.
 
-To learn more about Next.js, take a look at the following resources:
+## Notes
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Fully responsive (mobile / tablet / desktop) — desktop is the source-of-truth design; smaller breakpoints add stacking, padding, and typography adjustments on top of it.
+- No backend — the early-access and provider forms are UI only (no submit handler wired up yet).
